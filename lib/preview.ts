@@ -10,7 +10,7 @@ function markup(node: PreviewNode): string {
   return `<div class="lab-block" data-field="${escape(node.field)}">${node.children.map(markup).join("")}</div>`;
 }
 
-export const viewportWidths = { mobile: 375, tablet: 768, desktop: "100%" } as const;
+export const viewportWidths = { mobile: 375, tablet: 768, desktop: "max(100%, 1024px)" } as const;
 export type Viewport = keyof typeof viewportWidths;
 
 export function previewDocument(layout: PreviewNode) {

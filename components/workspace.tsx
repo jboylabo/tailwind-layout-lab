@@ -80,7 +80,7 @@ export function Workspace({ challenge, stage, index, total, previous, next }: {
         <PreviewControls {...settings} />
         <Preview title={previewTitle} layout={challenge.layout} classes={mode === "practice" ? classes : fieldValues(challenge.fields, "target")}
           viewport={settings.viewport} wireframe={settings.wireframe} />
-        <p className="text-xs leading-5 text-slate-600">固定幅が画面に収まらない場合は横にスクロールできます。「全幅」はプレビュー枠の幅です。</p>
+        <p className="text-xs leading-5 text-slate-600">「全幅」はプレビュー枠の幅（最低 1024px）です。枠に収まらない場合は横にスクロールできます。</p>
       </section>
       <nav aria-label="課題間の移動" className="flex flex-wrap items-center justify-between gap-2">
         {previous ? <Link href={`/challenges/${previous}`} className="button">← 前の課題</Link> : <span />}
