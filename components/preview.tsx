@@ -73,7 +73,7 @@ export function Preview({ classes, layout, title, viewport, wireframe }: {
   return (
     <>
       {overflows && <p id={hintId} className="text-sm text-slate-600">プレビューの続きは、横にスクロールすると見られます。</p>}
-      <div ref={scrollRegion} tabIndex={0} role="region" aria-label="プレビューのスクロール領域"
+      <div ref={scrollRegion} tabIndex={0} role="region" aria-label={`${title}のスクロール領域`}
         aria-describedby={overflows ? hintId : undefined} className="overflow-x-auto rounded-xl border border-slate-200 bg-slate-100">
         <iframe ref={frame} title={title} tabIndex={0} srcDoc={srcDoc} sandbox="allow-scripts"
           onLoad={() => frame.current?.contentWindow?.postMessage(message, "*")}
