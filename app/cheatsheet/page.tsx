@@ -8,7 +8,7 @@ const entries = [
   { title: "Grid · 列と行で並べる", classes: "grid grid-cols-3 gap-2", demo: "grid grid-cols-3 gap-2", description: "grid-cols-3 は等幅の３列。子の col-span-2 は２列分を使います。" },
   { title: "Alignment · 軸に沿って揃える", classes: "flex justify-between items-center", demo: "flex h-24 justify-between items-center", description: "Flex では justify-* が主軸、items-* が交差軸の揃え方。flex-col では主軸が縦向きになります。" },
   { title: "Spacing · 余白をつくる", classes: "flex gap-4 p-4", demo: "flex gap-4 p-4", description: "gap は子同士の間隔。p は要素の内側、m は外側の余白。px は左右だけに適用されます。" },
-  { title: "Responsive · 幅に応じて切り替える", classes: "grid grid-cols-1 gap-2 md:grid-cols-3", demo: "grid grid-cols-1 gap-2 md:grid-cols-3", description: "接頭辞なしを基本にし、sm:（640px〜）、md:（768px〜）、lg:（1024px〜）で広い画面向けに上書きします。" },
+  { title: "Responsive · 幅に応じて切り替える", classes: "grid grid-cols-1 gap-2 md:grid-cols-3", demo: "grid grid-cols-1 gap-2 md:grid-cols-3", description: "接頭辞のないクラスはすべての画面幅で適用されます。sm: は 640px 以上、md: は 768px 以上、lg: は 1024px 以上で設定を上書きします。" },
 ];
 
 export default function CheatsheetPage() {
@@ -17,7 +17,7 @@ export default function CheatsheetPage() {
       <div className="space-y-2">
         <p className="eyebrow">LAYOUT CHEAT SHEET</p>
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">レイアウト早見表</h1>
-        <p className="text-sm leading-7 text-slate-700 sm:text-base">よく使うクラスと配置の見本。まずは親に書くクラス、子に書くクラスを区別してみましょう。</p>
+        <p className="text-sm leading-7 text-slate-700 sm:text-base">よく使うクラスとレイアウトの見本です。まずは、親要素と子要素のどちらにクラスを指定するかを確認しましょう。</p>
       </div>
       <div className="grid gap-4 md:grid-cols-2">
         {entries.map(({ title, classes, demo, description }) => (

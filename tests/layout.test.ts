@@ -26,7 +26,9 @@ test("preview loads Tailwind at runtime and supports mobile and tablet widths", 
   match(html, /<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/@tailwindcss\/browser@4" defer>/);
   match(html, /data-field="root".*data-field="child".*ボックス/);
   match(html, /event\.source !== window\.parent/);
-  deepEqual(viewportWidths, { mobile: 375, tablet: 768, desktop: "max(100%, 1024px)" });
+  deepEqual(viewportWidths, { mobile: 375, tablet: 768, desktop: 1024 });
+  match(html, /<body tabindex="0">/);
+  doesNotMatch(html, /scrollbar-width:\s*none/);
 });
 
 test("preview renders an empty structure and escapes markup", () => {

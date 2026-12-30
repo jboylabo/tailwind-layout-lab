@@ -26,12 +26,12 @@ const cards = (...names: string[]) => names.map((name) => block("item", textNode
 export const stages: { title: string; description: string; challenges: Challenge[] }[] = [
   {
     title: "Flexbox の基本",
-    description: "まずは一方向。並べ方と揃え方を自分で決める。",
+    description: "まずは要素を一方向に並べ、揃え方を決めましょう。",
     challenges: [
       {
         id: "flex-center", title: "横並びと中央揃え",
-        goal: "高さのあるエリアの中央に、３つのボックスを横並びに置き、均等な隙間を作りましょう。",
-        thinking: "横に並ぶ方向と、その直角方向を別々に考えてみましょう。",
+        goal: "３つのボックスを等間隔で横に並べ、エリアの中央に配置しましょう。",
+        thinking: "横方向と縦方向の揃え方を別々に考えてみましょう。",
         utilities: "親に flex。横方向は justify-center、縦方向は items-center、間隔は gap-3。",
         fields: { root: field("コンテナ", "min-h-48 flex items-center justify-center gap-3", "min-h-48"), item: field("各ボックス（共通）", "rounded-lg") },
         layout: block("root", ...cards("A", "B", "C")),
@@ -56,20 +56,20 @@ export const stages: { title: string; description: string; challenges: Challenge
   },
   {
     title: "Grid レイアウト",
-    description: "列と行の両方を使って、面をデザインする。",
+    description: "列と行を使って、要素を格子状に配置しましょう。",
     challenges: [
       {
         id: "grid-gallery", title: "３カラムのギャラリー",
         goal: "６つの作品を、等幅の３列×２行に並べましょう。",
-        thinking: "要素の数ではなく、親に何本の列があるかを指定してみましょう。",
-        utilities: "grid-cols-3 は grid の列を３本に分けます。行・列の間隔は gap-3 で揃えられます。",
+        thinking: "要素の数ではなく、親のグリッドの列数を指定しましょう。",
+        utilities: "grid-cols-3 で等幅の３列を作ります。行と列の間隔は gap-3 で指定できます。",
         fields: { root: field("ギャラリー", "grid grid-cols-3 gap-3"), item: field("各作品（共通）", "min-h-20") },
         layout: block("root", ...cards("空", "海", "山", "森", "川", "月")),
       },
       {
         id: "grid-asymmetric", title: "幅の違う２カラム",
-        goal: "３列分に分割し、記事に２列分、補足に１列分を割り当てましょう。",
-        thinking: "見えるパネルは２つですが、下に敷くグリッドは３列です。",
+        goal: "グリッドを３列に分け、記事に２列分、補足に１列分を割り当てましょう。",
+        thinking: "パネルは２つですが、幅の比率を２対１にするために３列のグリッドを使います。",
         utilities: "親に grid-cols-3、広く見せる記事に col-span-2 を指定します。",
         fields: { root: field("コンテナ", "grid grid-cols-3 gap-3"), main: field("記事", "col-span-2 min-h-36"), aside: field("補足", "min-h-36") },
         layout: block("root", block("main", textNode("メイン記事", "accent")), block("aside", textNode("補足", "muted"))),
@@ -108,7 +108,7 @@ export const stages: { title: string; description: string; challenges: Challenge
         id: "responsive-direction", title: "縦並びから横並びへ",
         goal: "狭い幅ではイメージの下に説明を置き、768px 以上では左右に並べましょう。",
         thinking: "別の要素を用意せず、親の並ぶ方向だけを幅に応じて変えます。",
-        utilities: "flex flex-col md:flex-row。横並び時は md:w-2/5 と flex-1 で幅を配分できます。",
+        utilities: "flex flex-col md:flex-row で向きを切り替えます。横に並べるときは md:w-2/5 と flex-1 で幅を配分できます。",
         fields: { root: field("コンテナ", "flex flex-col gap-3 md:flex-row"), media: field("イメージ枠", "min-h-28 md:w-2/5"), body: field("説明枠", "flex-1 space-y-2") },
         layout: block("root", block("media", textNode("イメージ", "accent")), block("body", textNode("旅の記録", "accent"), textNode("写真と短い説明を並べるレイアウト。", "muted"))),
       },
@@ -137,7 +137,7 @@ export const stages: { title: string; description: string; challenges: Challenge
       {
         id: "page-pricing", title: "料金プランの比較",
         goal: "広い画面では３つのプランを等幅で並べ、説明の長さが違ってもボタンをカードの下部に揃えましょう。",
-        thinking: "外のグリッドでカードの列を揃え、内側でボタンまでの余ったスペースを処理します。",
+        thinking: "グリッドでカードの幅を揃え、各カードの余白を使ってボタンを下に押し下げます。",
         utilities: "外側は md:grid-cols-3、カードは flex flex-col、ボタン行は mt-auto。",
         fields: { root: field("比較表", "grid gap-3 md:grid-cols-3"), plan: field("各プラン（共通）", "flex flex-col gap-2"), action: field("各ボタン行（共通）", "mt-auto") },
         layout: block("root", ...[

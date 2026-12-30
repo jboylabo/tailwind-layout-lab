@@ -22,9 +22,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               Tailwind Layout Lab
             </Link>
             <nav aria-label="メインメニュー" className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] font-semibold text-slate-600 sm:gap-x-6">
-              <Link href="/" className="hover:text-indigo-700">カリキュラム</Link>
-              <Link href="/playground" className="hover:text-indigo-700">実験室</Link>
-              <Link href="/cheatsheet" className="hover:text-indigo-700">早見表</Link>
+              <Link href="/" className="inline-flex min-h-11 items-center hover:text-indigo-700">カリキュラム</Link>
+              <Link href="/playground" className="inline-flex min-h-11 items-center hover:text-indigo-700">実験室</Link>
+              <Link href="/cheatsheet" className="inline-flex min-h-11 items-center hover:text-indigo-700">早見表</Link>
             </nav>
           </div>
         </header>

@@ -10,7 +10,7 @@ function markup(node: PreviewNode): string {
   return `<div class="lab-block" data-field="${escape(node.field)}">${node.children.map(markup).join("")}</div>`;
 }
 
-export const viewportWidths = { mobile: 375, tablet: 768, desktop: "max(100%, 1024px)" } as const;
+export const viewportWidths = { mobile: 375, tablet: 768, desktop: 1024 } as const;
 export type Viewport = keyof typeof viewportWidths;
 
 export function previewDocument(layout: PreviewNode) {
@@ -24,8 +24,8 @@ export function previewDocument(layout: PreviewNode) {
 <style>
 @layer theme, base, components, utilities;
 @layer base {
-  html { scrollbar-width: none; }
   body { margin: 0; padding: 16px; background: #f8fafc; color: #172554; font: 14px/1.5 system-ui, sans-serif; }
+  body:focus-visible { outline: 2px solid #4f46e5; outline-offset: -4px; }
   .lab-block { min-width: 0; padding: 12px; border: 1px solid #b9c9f6; border-radius: 8px; background: #eaf0ff; }
   .lab-block .lab-block { background: #f9fbff; }
   .lab-copy { margin: 0; overflow-wrap: anywhere; }
@@ -35,7 +35,7 @@ export function previewDocument(layout: PreviewNode) {
 body[data-wireframe] .lab-block { outline: 1px dashed #4f46e5; outline-offset: -2px; }
 </style>
 </head>
-<body>
+<body tabindex="0">
 ${markup(layout)}
 <script>
 window.addEventListener("message", (event) => {

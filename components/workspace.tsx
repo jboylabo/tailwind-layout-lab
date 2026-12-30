@@ -23,7 +23,7 @@ export function Workspace({ challenge, stage, index, total, previous, next }: {
   return (
     <div className="space-y-5">
       <div className="space-y-2">
-        <Link href="/" className="text-sm font-semibold text-indigo-700 hover:underline">← カリキュラム</Link>
+        <Link href="/" className="inline-flex min-h-11 items-center text-sm font-semibold text-indigo-700 hover:underline">← カリキュラム</Link>
         <p className="eyebrow">STAGE {String(stage).padStart(2, "0")} / CHALLENGE {index} OF {total}</p>
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{challenge.title}</h1>
         <p className="max-w-3xl text-sm leading-7 text-slate-700 sm:text-base">{challenge.goal}</p>
@@ -49,9 +49,9 @@ export function Workspace({ challenge, stage, index, total, previous, next }: {
         <section className="panel space-y-2" aria-labelledby="hint-title">
           <h2 id="hint-title" className="mb-3 text-lg font-bold">困ったときのヒント</h2>
           {[
-            ["ヒント 1 · 考え方のヒント", <p key="thinking">{challenge.thinking}</p>],
-            ["ヒント 2 · 使うクラスのヒント", <p key="utilities">{challenge.utilities}</p>],
-            ["お手本を見る · 参考解答", (
+            ["ヒント 1：考え方", <p key="thinking">{challenge.thinking}</p>],
+            ["ヒント 2：使うクラス", <p key="utilities">{challenge.utilities}</p>],
+            ["お手本のクラス", (
               <dl key="solution" className="space-y-2">
                 {Object.entries(challenge.fields).map(([id, { label, target }]) => (
                   <div key={id}>
@@ -62,9 +62,9 @@ export function Workspace({ challenge, stage, index, total, previous, next }: {
               </dl>
             )],
           ].map(([title, content], rowIndex) => (
-            <details key={rowIndex} className="rounded-lg border border-slate-200 px-3 py-2.5 text-sm">
-              <summary className="font-semibold text-indigo-800">{title}</summary>
-              <div className="mt-2 leading-6 text-slate-700">{content}</div>
+            <details key={rowIndex} className="rounded-lg border border-slate-200 text-sm">
+              <summary className="rounded-lg px-3 py-3 font-semibold text-indigo-800">{title}</summary>
+              <div className="px-3 pb-3 leading-6 text-slate-700">{content}</div>
             </details>
           ))}
         </section>
@@ -80,7 +80,6 @@ export function Workspace({ challenge, stage, index, total, previous, next }: {
         <PreviewControls {...settings} />
         <Preview title={previewTitle} layout={challenge.layout} classes={mode === "practice" ? classes : fieldValues(challenge.fields, "target")}
           viewport={settings.viewport} wireframe={settings.wireframe} />
-        <p className="text-xs leading-5 text-slate-600">「全幅」はプレビュー枠の幅（最低 1024px）です。枠に収まらない場合は横にスクロールできます。</p>
       </section>
       <nav aria-label="課題間の移動" className="flex flex-wrap items-center justify-between gap-2">
         {previous ? <Link href={`/challenges/${previous}`} className="button">← 前の課題</Link> : <span />}

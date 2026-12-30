@@ -11,10 +11,10 @@ export default function Home() {
           <div>
             <p className="eyebrow text-indigo-200">TAILWIND CSS / LAYOUT PRACTICE</p>
             <h1 className="mt-3 text-3xl leading-tight font-bold tracking-tight sm:text-5xl sm:leading-tight">見て、考えて、<br />自分の手で組む。</h1>
-            <p className="mt-4 max-w-xl text-sm leading-7 text-indigo-100 sm:text-base">パーツをコピペする次のステップへ。お手本を見て、クラスを入力し、画面幅を変えて自分のレイアウトを確かめよう。</p>
+            <p className="mt-4 max-w-xl text-sm leading-7 text-indigo-100 sm:text-base">コピペから一歩進んで、自分でレイアウトを組んでみよう。お手本を見ながらクラスを入力し、画面幅を変えて仕上がりを確かめよう。</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href={`/challenges/${challenges[0].id}`} className="button border-white bg-white text-indigo-950">最初の課題へ <span aria-hidden="true" className="ml-2">→</span></Link>
-              <Link href="/playground" className="button border-white/30 bg-white/10 text-white hover:bg-white/15 hover:text-white">自由に試す</Link>
+              <Link href={`/challenges/${challenges[0].id}`} className="button border-white bg-white text-indigo-950 focus-visible:outline-white">最初の課題へ <span aria-hidden="true" className="ml-2">→</span></Link>
+              <Link href="/playground" className="button border-white/30 bg-white/10 text-white hover:bg-white/15 hover:text-white focus-visible:outline-white">自由に試す</Link>
             </div>
           </div>
           <div aria-hidden="true" className="hidden h-52 grid-cols-3 grid-rows-3 gap-2.5 rounded-2xl border border-white/20 bg-white/5 p-3 lg:grid">
