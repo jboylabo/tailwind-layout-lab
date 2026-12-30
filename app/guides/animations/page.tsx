@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "アニメーションの実践ガイ
 const lift = "grid min-h-24 w-full place-items-center rounded-lg border border-indigo-200 bg-white p-3 text-sm font-semibold text-indigo-900 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-md active:translate-y-0 active:shadow-none motion-reduce:transition-none motion-reduce:hover:translate-y-0";
 const ping = "absolute inset-0 animate-ping rounded-full bg-emerald-400 motion-reduce:animate-none";
 const pulse = "grid w-full animate-pulse gap-1.5 motion-reduce:animate-none";
-const spin = "size-4 animate-spin rounded-full border-2 border-indigo-700 border-r-transparent motion-reduce:animate-none";
+const spin = "inline-block size-4 animate-spin rounded-full border-2 border-indigo-700 border-r-transparent motion-reduce:animate-none";
 const bounce = "inline-block animate-bounce text-indigo-700 motion-reduce:animate-none";
 
 export default function AnimationsPage() {
