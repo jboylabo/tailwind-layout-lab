@@ -47,7 +47,10 @@ export function Workspace({ challenge, stage, index, total, previous, next }: {
           </div>
           <div className="flex flex-wrap gap-2">
             <button type="button" className="button" disabled={!hasFieldChanges(editor.classes, start)}
-              onClick={() => setEditor((current) => applyReset(current, start))}>入力をリセット</button>
+              onClick={() => {
+                setEditor((current) => applyReset(current, start));
+                setChecked([]);
+              }}>入力をリセット</button>
             {editor.beforeReset && (
               <button type="button" className="button" onClick={() => setEditor(applyUndoReset)}>リセットを元に戻す</button>
             )}
