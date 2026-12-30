@@ -1,5 +1,20 @@
 @import "tailwindcss";
 
+@theme {
+  --animate-guide-shimmer: guide-shimmer 2.4s ease-in-out infinite;
+  --animate-guide-float: guide-float 2.4s ease-in-out infinite;
+
+  @keyframes guide-shimmer {
+    0% { transform: translateX(-100%); }
+    80%, 100% { transform: translateX(100%); }
+  }
+
+  @keyframes guide-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-0.5rem); }
+  }
+}
+
 @layer base {
   body { @apply bg-slate-50 text-slate-900 antialiased; }
   :focus-visible { @apply outline-2 outline-offset-4 outline-indigo-600; }

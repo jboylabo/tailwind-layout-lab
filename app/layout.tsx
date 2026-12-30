@@ -25,6 +25,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <Link href="/" className="hover:text-indigo-700">カリキュラム</Link>
               <Link href="/playground" className="hover:text-indigo-700">実験室</Link>
               <Link href="/cheatsheet" className="hover:text-indigo-700">早見表</Link>
+              <Link href="/guides" className="hover:text-indigo-700">ガイド</Link>
             </nav>
           </div>
         </header>
