@@ -45,6 +45,38 @@ test("progress handles absent, malformed, mixed, and normal data", () => {
   deepEqual(readCompletion('["flex-center","flex-card"]'), ["flex-center", "flex-card"]);
 });
 
+test("a successful write after a failure makes storage authoritative for later toggles", () => {
+  const browser = new EventTarget();
+  let stored = '["flex-center"]';
+  let writable = false;
+  Object.assign(browser, { localStorage: {
+    getItem: () => stored,
+    setItem: (_key: string, value: string) => {
+      if (!writable) throw new Error("disk full");
+      stored = value;
+    },
+  } });
+  Object.defineProperty(globalThis, "window", { configurable: true, value: browser });
+  try {
+    toggleCompletion("flex-navbar");
+    equal(stored, '["flex-center"]');
+    deepEqual(readCompletion(getProgress()), ["flex-center", "flex-navbar"]);
+
+    writable = true;
+    toggleCompletion("flex-card");
+    equal(stored, '["flex-center","flex-navbar","flex-card"]');
+
+    toggleCompletion("grid-gallery");
+    equal(stored, '["flex-center","flex-navbar","flex-card","grid-gallery"]');
+
+    stored = '["flex-card","grid-gallery","grid-bento"]';
+    toggleCompletion("grid-gallery");
+    equal(stored, '["flex-card","grid-bento"]');
+  } finally {
+    Reflect.deleteProperty(globalThis, "window");
+  }
+});
+
 test("toggling stores progress, notifies subscribers, and falls back when storage fails", () => {
   const browser = new EventTarget();
   let stored: string | null = null;

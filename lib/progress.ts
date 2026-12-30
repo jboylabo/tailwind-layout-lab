@@ -39,6 +39,7 @@ export function toggleCompletion(id: string) {
   const next = JSON.stringify([...ids]);
   try {
     window.localStorage.setItem(key, next);
+    fallback = undefined;
   } catch {
     fallback = next;
   }
